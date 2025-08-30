@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dance Services - Kruthika Bhoopalan</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='service.css') }}?v=1.4"/>
+  
+  <!-- ✅ Font Awesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <!-- Services Section -->
+  <section class="services">
+    <h2>Our Dance Services</h2>
+    <p class="subtitle">
+      From special events to personal goals, to dance service just you.
+    </p>
+
+    <div class="card-container">
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-ring"></i></div>
+        <h3>Wedding Choreography</h3>
+        <p>
+          Custom routines for couples, families, and sangeet events. Make wedding dance unforgettable!
+        </p>
+        <button class="learn-btn">Learn more →</button>
+      </div>
+
+      <!-- Card 2 -->
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-briefcase"></i></div>
+        <h3>Corporate Dance Events</h3>
+        <p>
+          Energizing team-buildings, fun Zumba breaks, and custom choreography for company events!
+        </p>
+        <button class="learn-btn">Learn more →</button>
+      </div>
+
+
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3>School & College Annual Day</h3>
+        <p>
+          Engaging group choreography for students at cultural events.
+        </p>
+        <button class="learn-btn">Learn more →</button>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-people-group"></i></div>
+        <h3>Personal & Group Classes</h3>
+        <p>
+          Learn Bollywood, Freestyle, or Fitness Dance. Tailored performances for events.
+        </p>
+        <button class="learn-btn">Learn more →</button>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-music"></i></div>
+        <h3>Personal & Group Classes</h3>
+        <p>
+          Tailored dance classes to fun music and cultural events.
+        </p>
+        <button class="learn-btn">Learn more →</button>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-fire"></i></div>
+        <h3>Zumba & Fitness Sessions</h3>
+        <p>
+          High-energy workouts set to music to boost mood and fitness!
+        </p>
+        <button class="learn-btn">Learn more →</button>
+      </div>
+    </div>
+  </section>
+
+  {% include 'footer.html' %}
+  <script src="{{ url_for('static', path='service.js') }}"></script>
+</body>
+</html>

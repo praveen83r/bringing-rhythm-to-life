@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kruthika Bhoopalan – Bringing Rhythm to Life</title>
+  <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  {% include 'navbar.html' %}
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>
+        Kruthika Bhoopalan — <br>
+        <span class="highlight">Bringing Rhythm to Life</span>
+      </h1>
+      <p class="subtitle">Bollywood • Freestyle • Zumba • Classical</p>
+      <p class="description">
+        Ignite your passion for dance! Kruthika offers vibrant classes and custom choreography
+        for all ages and occasions.
+      </p>
+      <div class="hero-buttons">
+        <a href="/book" class="btn btn-primary">Book a Class</a>
+        <a href="/service" class="btn btn-outline service">Explore Services</a>
+        <a href="/peoplesay" class="btn btn-outline review">Reviews</a>
+      </div>
+      <div class="showreel">
+        <button class="showreel-btn" id="showreel-btn" type="button">▶ Showreel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  {% include 'footer.html' %}
+
+  <script src="/static/index.js"></script>
+</body>
+</html>

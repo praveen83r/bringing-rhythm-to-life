@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join a Class</title>
+  <link rel="stylesheet" href="/static/class.css">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="join">
+    <h1>Join a Class!</h1>
+    <p>Offering online and offline classes.</p>
+
+    <div class="cards">
+      <!-- Left Card -->
+      <div class="card">
+        <h2>Join a Class</h2>
+        <ul class="class-list">
+          <li>💃 Bollywood – Mon evenings</li>
+          <li>💃 Zumba – Tue & Thu</li>
+          <li>💃 Kids afternoons</li>
+        </ul>
+        <p class="note">Contact for class timings, fees, and package details.</p>
+        <div class="buttons">
+          <button class="btn btn-gold">Request Latest Schedule</button>
+          <button class="btn btn-outline">Contact</button>
+        </div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="card">
+        <h2>Why join?</h2>
+        <ul class="why-list">
+          <li>✔ Beginner-friendly and advanced tracks</li>
+          <li>✔ Fun, fitness, and confidence building</li>
+          <li>✔ Performance opportunities & event choreography</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {% include 'footer.html' %}
+  <script src="/static/class.js"></script>
+</body>
+</html>
