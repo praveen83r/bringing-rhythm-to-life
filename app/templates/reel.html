@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dance Moments</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='reel.css') }}?v=1.4">
+</head>
+<body>
+  {% include 'navbar.html' %}
+  <section class="gallery">
+    <h1>Dance Moments</h1>
+    <p>See the energy! Photos and videos from performances, classes, weddings, and corporate events</p>
+
+    <!-- Filter Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="photo">Photos</button>
+      <button class="tab" data-filter="video">Videos</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid">
+
+      <!-- Photo -->
+      <div class="card photo">
+        <img src="https://storage.googleapis.com/kruthika_webpage1/Images/Image1.jpeg" alt="Hero dance still">
+        <span class="caption">Hero dance still</span>
+      </div>
+
+      <!-- Photo -->
+      <div class="card photo">
+        <img src="https://storage.googleapis.com/kruthika_webpage1/Images/image2.jpeg" alt="Kruthina portrait">
+        <span class="caption">Kruthina portrait</span>
+      </div>
+
+      <!-- Photo -->
+      <div class="card video">
+        <div class="video-container">
+          <video src="https://storage.googleapis.com/kruthika_webpage1/videos/vd4.mp4" preload="metadata"></video>
+          <div class="overlay play-btn">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="none"/><polygon points="18,14 36,24 18,34"/></svg>
+          </div>
+        </div>
+        <span class="caption">Performance 1</span>
+      </div>
+
+      <!-- Video -->
+      <div class="card video">
+        <div class="video-container">
+          <video src="https://storage.googleapis.com/kruthika_webpage1/videos/vd1.mp4" preload="metadata"></video>
+          <div class="overlay play-btn">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="none"/><polygon points="18,14 36,24 18,34"/></svg>
+          </div>
+        </div>
+        <span class="caption">Performance 2</span>
+      </div>
+
+      <!-- Video -->
+      <div class="card video">
+        <div class="video-container">
+          <video src="https://storage.googleapis.com/kruthika_webpage1/videos/vd2.mp4" preload="metadata"></video>
+          <div class="overlay play-btn">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="none"/><polygon points="18,14 36,24 18,34"/></svg>
+          </div>
+        </div>
+        <span class="caption">Featured reel</span>
+      </div>
+
+      <!-- Photo -->
+      <div class="card photo">
+        <img src="https://storage.googleapis.com/kruthika_webpage1/Images/image3.jpg" alt="Kruthina ace">
+        <span class="caption">Kruthina ace</span>
+      </div>
+
+      <!-- Video -->
+      <div class="card video">
+        <div class="video-container">
+          <video src="https://storage.googleapis.com/kruthika_webpage1/videos/vd3.mp4" preload="metadata"></video>
+          <div class="overlay play-btn">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="none"/><polygon points="18,14 36,24 18,34"/></svg>
+          </div>
+        </div>
+        <span class="caption">Student class</span>
+      </div>
+
+      <!-- Photo -->
+      <div class="card photo">
+        <img src="https://storage.googleapis.com/kruthika_webpage1/Images/image4.jpg" alt="Corporate session">
+        <span class="caption">Corporate session</span>
+      </div>
+
+    </div>
+  </section>
+  {% include 'footer.html' %}
+  <script src="{{ url_for('static', path='reel.js') }}"></script>
+</body>
+</html>

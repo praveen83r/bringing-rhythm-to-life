@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dance Moments</title>
   <link rel="stylesheet" href="{{ url_for('static', path='reel.css') }}?v=1.4">
+  <script src="{{ url_for('static', path='reel.js') }}"></script>
 </head>
 <body>
   {% include 'navbar.html' %}
@@ -93,6 +94,5 @@
     </div>
   </section>
   {% include 'footer.html' %}
-  <script src="{{ url_for('static', path='reel.js') }}"></script>
 </body>
 </html>

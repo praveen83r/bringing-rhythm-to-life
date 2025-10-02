@@ -1,0 +1,142 @@
+@import url("index.css");
+
+body {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("https://storage.googleapis.com/kruthika_webpage1/Images/page1_back_image.jpeg") center 20% / cover fixed no-repeat;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  padding-top: 80px; /* offset for fixed navbar */
+  margin: 0;
+}
+
+.testimonial-container {
+  text-align: center;
+  max-width: 700px;
+  margin: 40px auto 0 auto;
+  padding: 32px 20px 24px 20px;
+  background: #181818;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(245, 197, 24, 0.07);
+  position: relative;
+}
+
+.testimonial-heading {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #f5c518;
+  font-weight: bold;
+}
+
+.testimonial-box {
+  background: #000;
+  padding: 40px 24px 32px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(245,197,24,0.08);
+  position: relative;
+  min-height: 150px;
+  transition: opacity 0.6s ease-in-out;
+  border: 1px solid #f5c518;
+}
+
+.testimonial-box p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+  color: #fff;
+}
+
+.testimonial-box .author {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #f5c518;
+  font-size: 1rem;
+}
+
+/* Quote mark */
+.quote {
+  font-size: 2.5rem;
+  color: #f5c518;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+/* Navigation buttons */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #222;
+  border: 2px solid #f5c518;
+  color: #f5c518;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  z-index: 2;
+}
+.nav-btn:hover {
+  background: #f5c518;
+  color: #000;
+  border-color: #fff;
+}
+.prev-btn {
+  left: -80px;
+}
+.next-btn {
+  right: -80px;
+}
+
+/* Dots indicator */
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  gap: 10px;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #444;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+  box-shadow: 0 2px 8px rgba(245,197,24,0.08);
+}
+.dot.active {
+  background: #f5c518;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .prev-btn { left: -40px; }
+  .next-btn { right: -40px; }
+}
+@media (max-width: 600px) {
+  .testimonial-container {
+    padding: 16px 2vw;
+    margin: 16px 0 0 0;
+  }
+  .testimonial-box {
+    padding: 24px 8px 20px 8px;
+  }
+  .prev-btn, .next-btn {
+    top: 100%;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-120%, 20px);
+    margin: 0 8px;
+    position: static;
+    display: inline-block;
+  }
+  .next-btn {
+    transform: translate(20%, 20px);
+  }
+  .dots {
+    margin-top: 16px;
+  }
+}
+  

@@ -1,0 +1,86 @@
+/* Reuse navbar/footer from index.css */
+@import url("index.css");
+
+/* ===== ABOUT SECTION ===== */
+body {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("https://storage.googleapis.com/kruthika_webpage1/Images/page1_back_image.jpeg") center 20% / cover fixed no-repeat;
+  color: #fff;
+  line-height: 1.6;
+  padding-top: 80px; /* offset for fixed navbar */
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+.about-image img {
+  width: 350px;
+  border: 2px solid #f5c518;
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.about-text {
+  max-width: 500px;
+}
+
+.about-text h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.about-text p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  color: #ddd;
+}
+
+/* Experience Boxes */
+.experience {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.exp-box {
+  border: 1px solid #f5c518;
+  padding: 20px 30px;
+  border-radius: 8px;
+  text-align: center;
+  background: rgba(255, 215, 0, 0.05);
+  transition: 0.3s;
+}
+
+.exp-box:hover {
+  background: rgba(255, 215, 0, 0.2);
+}
+
+.exp-box h2 {
+  font-size: 1.5rem;
+  color: #f5c518;
+}
+
+.exp-box span {
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image img {
+    width: 80%;
+  }
+}

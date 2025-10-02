@@ -8,10 +8,6 @@ from fastapi.responses import HTMLResponse, JSONResponse
 import aiosmtplib
 from email.message import EmailMessage
 
-# Middleware imports
-from starlette.middleware.httpsredirect import HTTPSRedirectMiddleware
-from starlette.middleware.proxy_headers import ProxyHeadersMiddleware
-
 # === Base directories ===
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 templates_dir = os.path.join(BASE_DIR, "..", "templates")
@@ -20,40 +16,36 @@ static_dir = os.path.join(BASE_DIR, "..", "static")
 # === Custom Loader with Encoding Auto-Detection ===
 class AutoDetectLoader(FileSystemLoader):
     def get_source(self, environment, template):
-        filepath = os.path.join(self.searchpath[0], template)
-        if not os.path.exists(filepath):
-            raise FileNotFoundError(f"Template file not found: {filepath}")
-
-        with open(filepath, "rb") as f:
-            raw_data = f.read()
-
-        detected = chardet.detect(raw_data)
-        encoding = detected.get("encoding") or "utf-8"
-        if detected.get("confidence", 0) < 0.7:
-            encoding = "utf-8"
-
-        text = raw_data.decode(encoding, errors="ignore")
-        mtime = os.path.getmtime(filepath)
-        return text, filepath, lambda: mtime == os.path.getmtime(filepath)
+        print("Searching for template:", template)
+        print("Search paths:", self.searchpath)
+        for searchpath in self.searchpath:
+            filepath = os.path.join(searchpath, template)
+            if os.path.exists(filepath):
+                with open(filepath, "rb") as f:
+                    raw_data = f.read()
+                detected = chardet.detect(raw_data)
+                encoding = detected.get("encoding") or "utf-8"
+                if detected.get("confidence", 0) < 0.7:
+                    encoding = "utf-8"
+                text = raw_data.decode(encoding, errors="ignore")
+                mtime = os.path.getmtime(filepath)
+                return text, filepath, lambda: mtime == os.path.getmtime(filepath)
+        raise FileNotFoundError(f"Template file not found: {template}")
 
 # === Setup Jinja2 Templates with AutoDetectLoader ===
 templates = Jinja2Templates(directory=templates_dir)
 templates.env.loader = AutoDetectLoader([templates_dir])
 
-# ✅ Force url_for to always use HTTPS
-from fastapi.requests import Request
-def https_url_for(request: Request, name: str, **path_params):
-    url = request.url_for(name, **path_params)
-    return url.replace("http://", "https://")
+# For now, keep url_for as-is (http:// works fine locally)
+def https_url_for(*args, **kwargs):
+    request = kwargs.pop('request')
+    name = args[0]
+    return request.url_for(name, **kwargs)
 
-templates.env.globals["url_for"] = https_url_for
+# templates.env.globals["url_for"] = https_url_for
 
 # === FastAPI app ===
 app = FastAPI()
-
-# 🔹 Fix HTTPS + proxy handling for Cloud Run
-app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
-app.add_middleware(HTTPSRedirectMiddleware)
 
 # Mount static folder
 if os.path.exists(static_dir):
@@ -64,7 +56,7 @@ SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587
 SMTP_USER = os.getenv("SMTP_USER", "dummy-user@gmail.com")
 TO_EMAIL = os.getenv("TO_EMAIL", "dummy-to@gmail.com")
-SMTP_PASS = os.getenv("SMTP_PASS", "dummy-local-pass")  # from Cloud Run env var
+SMTP_PASS = os.getenv("SMTP_PASS", "dummy-local-pass")
 
 # === Routes ===
 @app.get("/", response_class=HTMLResponse)
@@ -130,5 +122,3 @@ async def send_mail(
 
     except Exception as e:
         return JSONResponse({"status": "error", "message": str(e)})
-
-# Note: no if __name__ == "__main__" since gunicorn starts app

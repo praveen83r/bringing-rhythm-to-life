@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials Slider</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='peoplesay.css') }}?v=1.4">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <div class="testimonial-container">
+    <h2 class="testimonial-heading">What People Say</h2>
+
+    <!-- Testimonial box -->
+    <div class="testimonial-box" id="testimonial">
+      <span class="quote">“</span>
+      <p id="review">Her choreography made our wedding so memorable!</p>
+      <div class="author" id="author">– Happy Couple</div>
+    </div>
+
+    <!-- Navigation buttons -->
+    <button class="nav-btn prev-btn" id="prev">Prev</button>
+    <button class="nav-btn next-btn" id="next">Next</button>
+
+    <!-- Dots indicator -->
+    <div class="dots" id="dots"></div>
+  </div>
+
+  {% include 'footer.html' %}
+  <script src="{{ url_for('static', path='peoplesay.js') }}"></script>
+</body>
+</html>
